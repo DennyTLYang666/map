@@ -1,0 +1,10 @@
+// Cloudflare Workers：小楊機能地圖（純靜態，只有一個 index.html）
+// 由 .github/workflows/deploy-map.yml 部署；_site 是流程裡組出來的資料夾，不進 git。
+// name 不可改：改了會變成另一個網址，已經分享給客戶的連結會失效；頁面也靠它推出 eco-data 站的網址。
+{
+  "name": "map",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./_site" }
+}

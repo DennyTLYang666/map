@@ -1,0 +1,44 @@
+name: Deploy map
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'tests/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy-map.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-map
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # 測試沒過就不部署，線上維持上一版（只用 runner 內建的 python3 和 node）
+      - name: 測試
+        run: python3 -m unittest discover -s tests -v
+
+      # 只上傳 index.html；repo 裡的說明、測試、設定都不上網站
+      - name: 組出網站
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+
+      - name: Deploy map
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

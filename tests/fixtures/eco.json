@@ -1,0 +1,838 @@
+{
+ "grid": {
+  "origin_lat": 21.6,
+  "origin_lon": 117.95,
+  "tile": 0.04
+ },
+ "brands": [
+  {
+   "id": "7eleven",
+   "name": "7-ELEVEN",
+   "short": "7-11",
+   "bg": "#00754a",
+   "fg": "#ffffff",
+   "rx": "7-?ELEVEN|7-?11|統一超商",
+   "qid": "Q259340",
+   "site": "https://www.7-11.com.tw/"
+  },
+  {
+   "id": "family",
+   "name": "全家便利商店",
+   "short": "全家",
+   "bg": "#0a7cc1",
+   "fg": "#ffffff",
+   "rx": "全家(?!福)|FamilyMart",
+   "qid": "Q10891564",
+   "site": "https://www.family.com.tw/"
+  },
+  {
+   "id": "hilife",
+   "name": "萊爾富",
+   "short": "萊爾富",
+   "bg": "#d7000f",
+   "fg": "#ffffff",
+   "rx": "萊爾富|Hi-?Life",
+   "qid": "Q11326216",
+   "site": "https://www.hilife.com.tw/"
+  },
+  {
+   "id": "okmart",
+   "name": "OK 超商",
+   "short": "OK",
+   "bg": "#e5001c",
+   "fg": "#ffffff",
+   "rx": "OK超商|OK・?mart|OK便利",
+   "qid": "Q10851968",
+   "site": "https://www.okmart.com.tw/"
+  },
+  {
+   "id": "pxmart",
+   "name": "全聯",
+   "short": "全聯",
+   "bg": "#00489d",
+   "fg": "#ffffff",
+   "rx": "全聯",
+   "qid": "Q7262792",
+   "site": "https://www.pxmart.com.tw/"
+  },
+  {
+   "id": "carrefour",
+   "name": "家樂福",
+   "short": "家樂福",
+   "bg": "#1f4e9c",
+   "fg": "#ffffff",
+   "rx": "家樂福|Carrefour",
+   "qid": "Q2689639|Q3117359"
+  },
+  {
+   "id": "costco",
+   "name": "好市多",
+   "short": "好市多",
+   "bg": "#d8232a",
+   "fg": "#ffffff",
+   "rx": "好市多|Costco",
+   "qid": "Q715583",
+   "site": "https://www.costco.com.tw/"
+  },
+  {
+   "id": "rtmart",
+   "name": "大潤發",
+   "short": "大潤發",
+   "bg": "#d0102b",
+   "fg": "#ffffff",
+   "rx": "大潤發"
+  },
+  {
+   "id": "simplemart",
+   "name": "美廉社",
+   "short": "美廉社",
+   "bg": "#e94709",
+   "fg": "#ffffff",
+   "rx": "美廉社",
+   "qid": "Q15914017",
+   "site": "https://www.simplemart.com.tw/"
+  },
+  {
+   "id": "poya",
+   "name": "寶雅",
+   "short": "寶雅",
+   "bg": "#e4007f",
+   "fg": "#ffffff",
+   "rx": "寶雅",
+   "qid": "Q15927734",
+   "site": "https://www.poya.com.tw/"
+  },
+  {
+   "id": "watsons",
+   "name": "屈臣氏",
+   "short": "屈臣氏",
+   "bg": "#00a0a0",
+   "fg": "#ffffff",
+   "rx": "屈臣氏|Watsons",
+   "qid": "Q7974785",
+   "site": "https://www.watsons.com.tw/"
+  },
+  {
+   "id": "cosmed",
+   "name": "康是美",
+   "short": "康是美",
+   "bg": "#c6007e",
+   "fg": "#ffffff",
+   "rx": "康是美|COSMED",
+   "qid": "Q11063876",
+   "site": "https://www.cosmed.com.tw/"
+  },
+  {
+   "id": "greattree",
+   "name": "大樹藥局",
+   "short": "大樹",
+   "bg": "#00913a",
+   "fg": "#ffffff",
+   "rx": "大樹藥局",
+   "qid": "Q108167767",
+   "site": "https://www.greattree.com.tw/"
+  },
+  {
+   "id": "starbucks",
+   "name": "星巴克",
+   "short": "星巴克",
+   "bg": "#00704a",
+   "fg": "#ffffff",
+   "rx": "星巴克|Starbucks",
+   "qid": "Q37158",
+   "site": "https://www.starbucks.com.tw/"
+  },
+  {
+   "id": "louisa",
+   "name": "路易莎咖啡",
+   "short": "路易莎",
+   "bg": "#2b2b2b",
+   "fg": "#ffffff",
+   "rx": "路易莎|Louisa",
+   "qid": "Q96390921",
+   "site": "https://www.louisacoffee.com.tw/"
+  },
+  {
+   "id": "85c",
+   "name": "85度C",
+   "short": "85°C",
+   "bg": "#b5121b",
+   "fg": "#ffffff",
+   "rx": "85度C|85°C|85℃",
+   "qid": "Q4644852",
+   "site": "https://www.85cafe.com/"
+  },
+  {
+   "id": "cama",
+   "name": "cama café",
+   "short": "cama",
+   "bg": "#4a3428",
+   "fg": "#ffffff",
+   "rx": "cama ?caf|cama咖啡"
+  },
+  {
+   "id": "mcd",
+   "name": "麥當勞",
+   "short": "麥當勞",
+   "bg": "#da291c",
+   "fg": "#ffffff",
+   "rx": "麥當勞|McDonald",
+   "qid": "Q38076",
+   "site": "https://www.mcdonalds.com.tw/"
+  },
+  {
+   "id": "kfc",
+   "name": "肯德基",
+   "short": "KFC",
+   "bg": "#a3080c",
+   "fg": "#ffffff",
+   "rx": "肯德基|KFC",
+   "qid": "Q524757",
+   "site": "https://www.kfcclub.com.tw/"
+  },
+  {
+   "id": "mos",
+   "name": "摩斯漢堡",
+   "short": "摩斯",
+   "bg": "#00843d",
+   "fg": "#ffffff",
+   "rx": "摩斯|MOS ?Burger",
+   "qid": "Q1204169"
+  },
+  {
+   "id": "burgerking",
+   "name": "漢堡王",
+   "short": "漢堡王",
+   "bg": "#d62300",
+   "fg": "#ffffff",
+   "rx": "漢堡王|Burger ?King",
+   "qid": "Q177054",
+   "site": "https://www.burgerking.com.tw/"
+  },
+  {
+   "id": "pizzahut",
+   "name": "必勝客",
+   "short": "必勝客",
+   "bg": "#c8102e",
+   "fg": "#ffffff",
+   "rx": "必勝客|Pizza ?Hut",
+   "qid": "Q191615",
+   "site": "https://www.pizzahut.com.tw/"
+  },
+  {
+   "id": "dominos",
+   "name": "達美樂",
+   "short": "達美樂",
+   "bg": "#006491",
+   "fg": "#ffffff",
+   "rx": "達美樂|Domino",
+   "qid": "Q839466",
+   "site": "https://www.dominos.com.tw/"
+  },
+  {
+   "id": "bafang",
+   "name": "八方雲集",
+   "short": "八方",
+   "bg": "#c40d20",
+   "fg": "#ffffff",
+   "rx": "八方雲集",
+   "qid": "Q28417381",
+   "site": "https://www.8way.com.tw/"
+  },
+  {
+   "id": "50lan",
+   "name": "50嵐",
+   "short": "50嵐",
+   "bg": "#f2c200",
+   "fg": "#1d1d1d",
+   "rx": "50嵐",
+   "qid": "Q106926258"
+  },
+  {
+   "id": "chingshin",
+   "name": "清心福全",
+   "short": "清心",
+   "bg": "#e8380d",
+   "fg": "#ffffff",
+   "rx": "清心福全",
+   "qid": "Q10391229",
+   "site": "https://www.chingshin.tw/"
+  },
+  {
+   "id": "milksha",
+   "name": "迷客夏",
+   "short": "迷客夏",
+   "bg": "#2e6b3f",
+   "fg": "#ffffff",
+   "rx": "迷客夏|Milksha",
+   "qid": "Q67934215",
+   "site": "https://www.milkshoptea.com/"
+  },
+  {
+   "id": "coco",
+   "name": "CoCo都可",
+   "short": "CoCo",
+   "bg": "#e95513",
+   "fg": "#ffffff",
+   "rx": "CoCo ?都可|都可茶飲|CoCo Fresh",
+   "qid": "Q65084369",
+   "site": "https://www.coco-tea.com/"
+  },
+  {
+   "id": "kebuke",
+   "name": "可不可熟成紅茶",
+   "short": "可不可",
+   "bg": "#1f3a5f",
+   "fg": "#ffffff",
+   "rx": "可不可",
+   "qid": "Q45572389",
+   "site": "https://kebuke.com/"
+  },
+  {
+   "id": "wushiland",
+   "name": "五桐號",
+   "short": "五桐號",
+   "bg": "#6b3e26",
+   "fg": "#ffffff",
+   "rx": "五桐號",
+   "qid": "Q126455337",
+   "site": "https://www.wootea.com/"
+  },
+  {
+   "id": "sushiro",
+   "name": "壽司郎",
+   "short": "壽司郎",
+   "bg": "#d7000f",
+   "fg": "#ffffff",
+   "rx": "壽司郎",
+   "qid": "Q11257037",
+   "site": "https://www.sushiro.com.tw/"
+  },
+  {
+   "id": "kura",
+   "name": "藏壽司",
+   "short": "藏壽司",
+   "bg": "#1d1d1d",
+   "fg": "#ffffff",
+   "rx": "藏壽司",
+   "qid": "Q6445491"
+  },
+  {
+   "id": "cpc",
+   "name": "台灣中油",
+   "short": "中油",
+   "bg": "#00589f",
+   "fg": "#ffffff",
+   "rx": "中油|CPC",
+   "qid": "Q698024",
+   "site": "https://www.cpc.com.tw/"
+  },
+  {
+   "id": "fpcc",
+   "name": "台塑石油",
+   "short": "台塑",
+   "bg": "#d7000f",
+   "fg": "#ffffff",
+   "rx": "台塑石油|台亞",
+   "qid": "Q1437742",
+   "site": "https://www.fpcc.com.tw/"
+  },
+  {
+   "id": "post",
+   "name": "中華郵政",
+   "short": "郵局",
+   "bg": "#007a3d",
+   "fg": "#ffffff",
+   "rx": "郵局|中華郵政",
+   "qid": "Q709259|Q4375439",
+   "site": "https://www.post.gov.tw/"
+  },
+  {
+   "id": "ikea",
+   "name": "IKEA",
+   "short": "IKEA",
+   "bg": "#0058a3",
+   "fg": "#ffdb00",
+   "rx": "IKEA|宜家",
+   "qid": "Q54078"
+  },
+  {
+   "id": "tsannkuen",
+   "name": "燦坤",
+   "short": "燦坤",
+   "bg": "#e60012",
+   "fg": "#ffffff",
+   "rx": "燦坤",
+   "qid": "Q11569285",
+   "site": "https://www.tk3c.com/"
+  },
+  {
+   "id": "elifemall",
+   "name": "全國電子",
+   "short": "全國電子",
+   "bg": "#d7000f",
+   "fg": "#ffffff",
+   "rx": "全國電子",
+   "qid": "Q10891540",
+   "site": "https://www.elifemall.com.tw/"
+  },
+  {
+   "id": "testrite",
+   "name": "特力屋",
+   "short": "特力屋",
+   "bg": "#f39800",
+   "fg": "#1d1d1d",
+   "rx": "特力屋|HOLA"
+  },
+  {
+   "id": "nitori",
+   "name": "宜得利",
+   "short": "宜得利",
+   "bg": "#00843d",
+   "fg": "#ffffff",
+   "rx": "宜得利|NITORI"
+  },
+  {
+   "id": "uniqlo",
+   "name": "UNIQLO",
+   "short": "UNIQLO",
+   "bg": "#e60012",
+   "fg": "#ffffff",
+   "rx": "UNIQLO",
+   "qid": "Q26070"
+  },
+  {
+   "id": "daiso",
+   "name": "大創",
+   "short": "大創",
+   "bg": "#e4007f",
+   "fg": "#ffffff",
+   "rx": "大創|DAISO"
+  }
+ ],
+ "focus": [
+  {
+   "id": "parking",
+   "name": "停車",
+   "icon": "🅿️",
+   "alias": [
+    "車位",
+    "停車",
+    "停車位",
+    "停車場",
+    "park"
+   ],
+   "cls": [
+    "carpark",
+    "roadside",
+    "motopark"
+   ],
+   "filters": [
+    {
+     "label": "汽車",
+     "cls": [
+      "carpark",
+      "roadside"
+     ]
+    },
+    {
+     "label": "機車",
+     "cls": [
+      "motopark"
+     ]
+    }
+   ],
+   "note": "停車場來自 OpenStreetMap 與桃園市政府「停車率（路外、路邊）」開放資料（其他縣市目前只有 OpenStreetMap）；市府資料只有總車位數，不是即時空位。OSM 很少標路邊停車格，沒列出≠沒有。收費、開放時間沒標＝未知。"
+  },
+  {
+   "id": "school",
+   "name": "學校",
+   "icon": "🏫",
+   "alias": [
+    "學校",
+    "學區"
+   ],
+   "cls": [
+    "kinder",
+    "primary",
+    "junior",
+    "senior",
+    "univ"
+   ],
+   "filters": [
+    {
+     "label": "幼兒園",
+     "cls": [
+      "kinder"
+     ]
+    },
+    {
+     "label": "國小",
+     "cls": [
+      "primary"
+     ]
+    },
+    {
+     "label": "國中",
+     "cls": [
+      "junior"
+     ]
+    },
+    {
+     "label": "高中職",
+     "cls": [
+      "senior"
+     ]
+    }
+   ],
+   "note": "學區依各縣市教育局學區表＋門牌里鄰判斷，只供參考；設籍先後、額滿改分發以學校與教育局公告為準。清單的學校是直線距離，不等於學區。"
+  },
+  {
+   "id": "market",
+   "name": "買菜",
+   "icon": "🛒",
+   "alias": [
+    "市場",
+    "買菜",
+    "超市"
+   ],
+   "cls": [
+    "supermarket",
+    "hyper",
+    "trad",
+    "fresh",
+    "mall"
+   ],
+   "filters": [
+    {
+     "label": "傳統市場",
+     "cls": [
+      "trad",
+      "fresh"
+     ]
+    },
+    {
+     "label": "超市量販",
+     "cls": [
+      "supermarket",
+      "hyper",
+      "mall"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "park",
+   "name": "公園運動",
+   "icon": "🌳",
+   "alias": [
+    "公園",
+    "運動"
+   ],
+   "cls": [
+    "park",
+    "playground",
+    "gym",
+    "pool",
+    "stadium"
+   ],
+   "filters": [],
+   "note": ""
+  },
+  {
+   "id": "transit",
+   "name": "交通",
+   "icon": "🚉",
+   "alias": [
+    "交通",
+    "車站",
+    "公車",
+    "交流道"
+   ],
+   "cls": [
+    "train",
+    "hsr",
+    "mrt",
+    "ic",
+    "terminal",
+    "stop"
+   ],
+   "filters": [
+    {
+     "label": "火車高鐵捷運",
+     "cls": [
+      "train",
+      "hsr",
+      "mrt"
+     ]
+    },
+    {
+     "label": "公車",
+     "cls": [
+      "terminal",
+      "stop"
+     ]
+    },
+    {
+     "label": "交流道",
+     "cls": [
+      "ic"
+     ]
+    }
+   ],
+   "note": "交流道位置是出入口的平均位置，只供抓距離；系統交流道不能下平面道路。"
+  },
+  {
+   "id": "medical",
+   "name": "醫療",
+   "icon": "🏥",
+   "alias": [
+    "醫療",
+    "看病",
+    "醫院",
+    "診所"
+   ],
+   "cls": [
+    "hospital",
+    "general",
+    "dental",
+    "tcm",
+    "pharmacy"
+   ],
+   "filters": [
+    {
+     "label": "醫院",
+     "cls": [
+      "hospital"
+     ]
+    },
+    {
+     "label": "診所",
+     "cls": [
+      "general",
+      "dental",
+      "tcm"
+     ]
+    },
+    {
+     "label": "藥局",
+     "cls": [
+      "pharmacy"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "conv",
+   "name": "超商",
+   "icon": "🏪",
+   "alias": [
+    "超商",
+    "便利商店"
+   ],
+   "cls": [
+    "c711",
+    "cfamily",
+    "chilife",
+    "cok",
+    "conv_other"
+   ],
+   "filters": [],
+   "note": ""
+  },
+  {
+   "id": "eat",
+   "name": "吃飯",
+   "icon": "🍛",
+   "alias": [
+    "吃飯",
+    "餐廳"
+   ],
+   "cls": [
+    "bento",
+    "rice",
+    "casual",
+    "stirfry",
+    "noodle",
+    "dumpling",
+    "breakfast",
+    "burger",
+    "meal_other",
+    "intl",
+    "hotpot",
+    "bbq",
+    "steak",
+    "seafood",
+    "veg",
+    "buffet"
+   ],
+   "filters": [],
+   "note": ""
+  }
+ ],
+ "school": {
+  "doc": {
+   "k": "84_84",
+   "w": 206,
+   "m": 3,
+   "g": [
+    [
+     "taoyuan",
+     "桃園區",
+     "中山里",
+     7,
+     "oc0,5q,5q,5q,5q,5q,5q,5q,5q,5q,5q,5q"
+    ],
+    [
+     "taoyuan",
+     "桃園區",
+     "中正里",
+     1,
+     "obl,5q,5q,5q,5q,5q,5q,5q,5q,5q,5q,5q"
+    ],
+    [
+     "taoyuan",
+     "桃園區",
+     "中正里",
+     2,
+     "obm,5q,5q,5q,5q,5q,5q,5q,5q,5q,5q,5q"
+    ]
+   ]
+  },
+  "sch": {
+   "schools": [
+    [
+     "甲國小",
+     "p",
+     "",
+     ""
+    ],
+    [
+     "乙國小",
+     "p",
+     "",
+     ""
+    ],
+    [
+     "丙國中",
+     "j",
+     "",
+     ""
+    ]
+   ],
+   "v": {
+    "桃園區": {
+     "中正里": [
+      [
+       [
+        [
+         1,
+         1
+        ]
+       ],
+       0,
+       0,
+       ""
+      ],
+      [
+       [
+        [
+         2,
+         2
+        ]
+       ],
+       1,
+       0,
+       ""
+      ],
+      [
+       0,
+       2,
+       0,
+       ""
+      ]
+     ],
+     "中山里": [
+      [
+       [
+        "x",
+        [
+         1,
+         3
+        ]
+       ],
+       1,
+       1,
+       ""
+      ],
+      [
+       0,
+       2,
+       0,
+       ""
+      ]
+     ]
+    }
+   }
+  },
+  "pts": [
+   [
+    24.9901,
+    121.3101
+   ],
+   [
+    24.9901,
+    121.3103
+   ],
+   [
+    24.9912,
+    121.3129
+   ],
+   [
+    24.9901,
+    121.32
+   ]
+  ],
+  "near": [
+   [
+    [
+     "taoyuan",
+     "桃園區",
+     "中正里",
+     1
+    ],
+    [
+     "taoyuan",
+     "桃園區",
+     "中正里",
+     2
+    ]
+   ],
+   [
+    [
+     "taoyuan",
+     "桃園區",
+     "中正里",
+     2
+    ],
+    [
+     "taoyuan",
+     "桃園區",
+     "中正里",
+     1
+    ]
+   ],
+   [
+    [
+     "taoyuan",
+     "桃園區",
+     "中山里",
+     7
+    ]
+   ],
+   []
+  ]
+ }
+}

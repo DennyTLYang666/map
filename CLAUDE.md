@@ -7,4 +7,5 @@
 - `const BASE = 'data/site/poi/';` 不要改；workers.dev 網址不寫進檔案（`tests/test_base.py` 會檢查）。
 - 分類、情境、品牌、地點來源在 `economic` 改，不在這裡改。沒有資料要標「未收錄」，不可當成「附近沒有」。
 - 畫面元素用 DOM 節點建立，不把資料寫進 innerHTML；手機 360／390 px 不可橫向捲動，點擊區 ≥ 44 px。
+- 開頁位置（`start-core`）：30 分鐘內看過就接著看，隔久了從桃園開始，畫面上有「回到上次的位置」；以前允許過定位才自動帶到目前位置。定位誤差超過 1 公里不採用（電腦沒有 GPS，會猜到別的縣市）。
 - 測試：`python -m unittest discover -s tests`（要有 node）。

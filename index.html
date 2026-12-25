@@ -382,6 +382,28 @@ body.focus #area,body.focus #cross,body.focus #scenbar,body.focus .pcard .a .btn
     if (text) m.append(E('div', { className: cls || 'warn' }, text));
   }
 
+  function msgAct(text, cls, label, fn) {   // 訊息＋一顆按鈕
+    msg(text, cls);
+    $('#msg').firstChild.append(' ', E('button', { type: 'button', className: 'btn sm', onclick: () => { msg(''); fn(); } }, label));
+  }
+
+  /* <start-core> 開頁從哪裡開始、定位準不準（純函式；tests/test_start.py 用 node 抽出來測） */
+  const StartCore = (() => {
+    const HOME_VIEW = [24.9892, 121.3134, 15];   // 桃園
+    const KEEP_MS = 30 * 60000, MAX_ACC = 1000;
+    const okView = v => Array.isArray(v) && v.length >= 2 && v.every(x => Number.isFinite(x)) && v[0] > 21 && v[0] < 27 && v[1] > 117 && v[1] < 123;
+    const km = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 101);
+    // 剛剛還在看（30 分鐘內）→ 接著看；隔久了 → 從桃園開始，上次的位置另外給按鈕。以前沒存時間的當作隔久了
+    function pick(sv, now) {
+      const v = okView(sv && sv.view) ? sv.view : null, t = sv && +sv.at, fresh = !!v && t > 0 && now >= t && now - t < KEEP_MS;
+      return { view: fresh ? v : HOME_VIEW, fresh, last: !fresh && v && km(v, HOME_VIEW) > 3 ? v : null };
+    }
+    // 誤差超過 1 公里＝用網路位置猜的，常差到別的縣市，不當作目前位置
+    const locOk = acc => Number.isFinite(acc) && acc > 0 && acc <= MAX_ACC;
+    return { pick, locOk };
+  })();
+  /* </start-core> */
+
   // ---------- 讀 eco-data（JSONP：file:// 與 Pages 都能用） ----------
   const PEND = new Map();
   window.ECO_JSONP = function (k, o) {   // k 的檔名要和 jsonp() 的 name 相同（l_、sch_ 只有 .js）
@@ -1090,15 +1112,26 @@ body.focus #area,body.focus #cross,body.focus #scenbar,body.focus .pcard .a .btn
   $('#locbtn').addEventListener('click', () => {
     if (!navigator.geolocation) { msg('這個瀏覽器不支援定位。'); return; }
     msg('定位中…（需要允許位置權限）', 'note');
-    navigator.geolocation.getCurrentPosition(p => {
-      msg('');
-      const ll = [p.coords.latitude, p.coords.longitude], acc = Math.round(p.coords.accuracy || 0);
+    navigator.geolocation.getCurrentPosition(p => { msg(''); showHere(p); },
+      e => msg('定位失敗：' + (e.code === 1 ? '沒有位置權限' : e.code === 3 ? '逾時' : '取不到位置') + '。可以改用搜尋或長按地圖選點。'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  });
+  function showHere(p) {
+    const ll = [p.coords.latitude, p.coords.longitude], acc = Math.round(p.coords.accuracy || 0);
+    const go = () => {
       if (geoLayer) map.removeLayer(geoLayer);
       geoLayer = L.layerGroup([L.circle(ll, { radius: acc, color: '#1565c0', weight: 1, fillOpacity: 0.08, interactive: false }),
         L.circleMarker(ll, { radius: 7, color: '#fff', weight: 2, fillColor: '#1565c0', fillOpacity: 1, interactive: false })]).addTo(map);
-      setPoint(ll, '目前位置（±' + acc + ' m）', true);
-    }, e => msg('定位失敗：' + (e.code === 1 ? '沒有位置權限' : e.code === 3 ? '逾時' : '取不到位置') + '。可以改用搜尋或長按地圖選點。'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
-  });
+      setPoint(ll, '目前位置（±' + fmtD(acc) + '）', true);
+    };
+    if (StartCore.locOk(acc)) go();
+    else msgAct('定位不準，所以沒有移動地圖：瀏覽器只給了大概位置' + (acc ? '（誤差約 ' + fmtD(acc) + '）' : '') + '。電腦沒有 GPS，常會猜到別的縣市。請搜尋地址、長按地圖選點，或用手機開。', 'warn', '還是移過去', go);
+  }
+  // 開頁時：以前允許過定位才自動帶到目前位置（不跳出詢問）；等待時已經動過地圖或選了點就不搶
+  async function autoHere() {
+    try { if (!navigator.geolocation || (await navigator.permissions.query({ name: 'geolocation' })).state !== 'granted') return; } catch (e) { return; }
+    const c0 = map.getCenter();
+    navigator.geolocation.getCurrentPosition(p => { if (!S.point && map.getCenter().distanceTo(c0) < 50 && StartCore.locOk(Math.round(p.coords.accuracy || 0))) { msg(''); showHere(p); } }, () => { /* 取不到就留在原處 */ }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  }
   $('#hereBtn').addEventListener('click', useCenter);
 
   // ---------- 搜尋 ----------
@@ -1607,6 +1640,7 @@ body.focus #area,body.focus #cross,body.focus #scenbar,body.focus .pcard .a .btn
     if (FOCUS) return;   // 分享畫面：不記到這個瀏覽器
     const c = map.getCenter();
     saved.view = [+c.lat.toFixed(5), +c.lng.toFixed(5), map.getZoom()];
+    saved.at = Date.now();
     saved.r = S.r;
     saved.point = S.point && !S.pointGeo ? S.point : null;   // 定位得到的位置不記
     save(STORE, saved);
@@ -1842,10 +1876,10 @@ body.focus #area,body.focus #cross,body.focus #scenbar,body.focus .pcard .a .btn
   }
 
   async function start() {
-    const hash = readHash();
+    const hash = readHash(), ST = StartCore.pick(saved, Date.now()), lastPoint = saved.point;
     if (RADII.includes(saved.r)) S.r = saved.r;
     if (hash.r != null) S.r = hash.r;
-    const v = hash.c ? [hash.c[0], hash.c[1], hash.z || 16] : (Array.isArray(saved.view) ? saved.view : [24.9892, 121.3134, 15]);
+    const v = hash.c ? [hash.c[0], hash.c[1], hash.z || 16] : ST.view;
     map.setView([v[0], v[1]], v[2] || 15, { animate: false });
     renderNotes();
     const ver = String(Math.floor(Date.now() / 600000));
@@ -1907,8 +1941,12 @@ body.focus #area,body.focus #cross,body.focus #scenbar,body.focus .pcard .a .btn
     const sid = hash.s || (hash.c ? null : saved.scen);
     if (sid && S.scens.some(x => x.id === sid)) setScen(sid);
     renderAbout();
-    const p = hash.p || (hash.c ? null : saved.point);
+    const p = hash.p || (hash.c || !ST.fresh ? null : lastPoint);
     if (p) setPoint(p, hash.p ? '分享的查詢點' : '上次的查詢點', false, true); else { drawQuery(); renderNear(); }
+    if (!hash.c && !hash.p && !ST.fresh) {
+      if (ST.last) msgAct('從桃園開始。', 'note', '回到上次的位置', () => { map.setView([ST.last[0], ST.last[1]], ST.last[2] || 15); if (lastPoint) setPoint(lastPoint, '上次的查詢點', false, true); });
+      autoHere();
+    }
     onMove();
   }
   start();
